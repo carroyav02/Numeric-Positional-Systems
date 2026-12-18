@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Positional Systems</title>
+<style id="gl-editor-styles">
+  body {
+        font-family: Arial, sans-serif;
+        padding: 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+        user-select: none; /* Prevent text selection during touch */
+        -webkit-user-select: none;
+      }
+
+
+  .gl-1 {
+  position: static;
+  }
+
+  .gl-2 {
+  display: block; width: 25%;
+  }
+
+  .gl-3 {
+  display: block; width: 50%;
+  }
+
+  .gl-4 {
+  display: block; width: 100%;
+  }
+  p{
+    font-size: 24px;
+  }
+  #cover {
+    height: 500px;
+    width: 100%;
+    background-color: powderblue;
+    text-align: center;
+  }
+  figcaption {
+  color: black;
+  font-style: italic;
+  padding: 2px;
+  text-align: center;
+  }
+  hr {
+    border: 2px solid black;
+    margin: 20px 0;
+  }
+  .flex-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    background-color: white;
+    column-gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  /* Responsive layout */
+  @media (max-width: 800px) {
+    .flex-container {
+    flex-direction: column;
+    align-items: center;
+    }
+    h1 {
+    font-size: 24px !important;
+    }
+        
+    h2 {
+    font-size: 18px !important;
+    }
+  }
+
+  #orden0, #orden1, #orden2, #orden3, #orden4, #unos, #decenas, #centenas, #miles {
+        border: 2px solid #ccc;
+        width: 240px;
+        height: 50px;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        bottom: 10px;
+        font-size: 24px;
+      }
+      
+  @media (max-width: 800px) {
+    #orden0, #orden1, #orden2, #orden3, #orden4,  #unos, #decenas, #centenas, #miles {
+          width: 180px;
+          height: 40px;
+          font-size: 18px;
+    }
+  }
+      
+  #orden0 {color:green}
+  #orden1 {color:blue}
+  #orden2 {color:violet}
+  #orden3 {color:red}
+  #orden4 {color:orange}
+
+  .O-container, .R-container, .V-container, .B-container, .G-container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  } 
+
+  #addend1 {
+      font-size: clamp(40px, 8vw, 56px);
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+  .basket {
+   width: 200px;
+   height: 200px;
+   border: 2px solid #ccc;
+   padding: 20px;
+   text-align: center;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: row;
+   flex-wrap: wrap;
+   gap: 5px;
+   transition: background-color 0.2s;
+  }
+      
+  /* Visual feedback when basket is touched/hovered */
+  .basket.active {
+    background-color: #f0f0f0;
+    }
+
+  .counters {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    }
+
+    #counterO, #counterR, #counterV, #counterB, #counterG  {
+      border: 2px solid #ccc;
+      width: 240px;
+      height: 50px;
+      align-items: center;
+      justify-content: center;
+      display: flex;
+      bottom: 10px;
+      font-size: 24px;
+      }
+      
+  @media (max-width: 800px) {
+    #counterO, #counterR, #counterV, #counterB, #counterG {
+      width: 180px;
+      height: 80px;
+      font-size: 42px;
+    }
+  }    
+    .basket {
+      width: 210px;
+      height: 150px;
+      padding: 15px;
+    }
+     
+    #O, #counterO {
+        border: 5px solid orange;
+        color:orange
+        }
+
+    #R, #counterR {
+        border: 5px solid Red;
+        color:Red
+        }
+
+      #V, #counterV {
+        border: 5px solid violet;
+        color:violet;
+        text-align: center;
+        }
+
+      #B, #counterB {
+        border: 5px solid #351ee3;
+        color:blue
+        }
+
+      #G, #counterG {
+        border: 5px solid #0b9322;
+        color:green
+        }
+
+
+      .basket p {
+        margin: 0;
+        font-size: 18px;
+      }
+
+  .numeral {
+    font-size: 40px;
+    font-weight: bold;
+    text-align: center;
+  }   
+  #2Dig {
+    background-color: violet;
+  }
+
+  #1Dig {
+    background-color: blueviolet;
+  }
+  #0Dig {
+    background-color: green;
+  }
+
+  #veriRespuesta1, #veriRespuesta2, #veriRespuesta3 {
+        padding: 10px 20px;
+        background-color: #f1f1f1;
+        gap: 10px;
+        border: 2px solid black;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: 20px;
+        touch-action: manipulation;
+      }
+      
+      .resHide{
+        display: none;
+      }
+      
+      .quiz-options {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .res-alert-success, .res-alert-error {
+        padding: 6px 10px;
+        margin: 0;
+        border: 1px solid transparent;
+        border-radius: .25rem;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .res-alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+      }
+      
+      .res-alert-error {
+        color: #ce4f4f;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+      }
+      
+     #r11, #r12, #r13, #r14, #r21, #r22, #r23, #r24, #r31, #r32, #r33, #34 {
+        transform: scale(1.5);
+        margin-right: 10px;
+      }    
+</style>
+
+</head>
+
+<body>
+    <!--- Cover -->    
+  <div id="cover" style="text-align: center;background-color:powderblue;">
+    <h1 style="text-align: center;">COUNTING PROCESS</h1>
+    <image src="/images/CMAV-Dec-Dig-Abacus.png" alt="CMAV Decimal Digital Abacus Icon" style="display: block; margin-left: auto; margin-right: auto;" class="gl-2">
+    <h1 style="text-align: center;">POSITIONAL NUMBER SYSTEMS</h1>
+    <p><a href="http://www.itisallmath.com" target="_blank">www.itisallmath.com</a></p>
+  </div>
+
+    <!--- Contents -->
+  <h1 style="text-align: left;">Contents</h1>
+  <ul>
+  <li><a href="#intro">Introduction</a></li>
+  <li><a href="#common">Some Positional Numeric Systems</a></li>
+  <li><a href="#decimal">Decimal Systems Origin</a></li>
+  <li><a href="#binary">Binary Systems Origin</a></li>
+  <li><a href="#hexadecimal">Hexadecimal Systems Origin</a></li>
+  <li><a href="#references">References</a></li>
+  </ul>
+          <!--- Introduction -->
+  <h1 id="intro" style="text-align: left;">Introduction</h1>
+  <p style="text-align: left;">In positional numeric systems, the value of the digits (symbols or numeral) are used to represent a quantity that depends on their position. In the decimal number 333, the value of 3 in the first position (from left to right) or order 2, is 3・100 = 300. The next three in the second position or order 1 has a value of 3・100 = 30. The last three, of order 0, has a value 3・1 = 3. In conclusion, the 3 has three different values depending on its position. The first 3, from left to right, represnts groups of hundreds or 10<sup>2</sup>. The second 3 represents groups of tens or 10<sup>1</sup>. The last 3 represents groups of units or 10<sup>0</sup>. For this reason the system is called decimal positional system.</p>
+  <p style="text-align: left;">The
+   Babylonian number system, the Decimal system, and the Binary system are positional number systems. A positional numeral system has a base b &gt; 1 and a set of basic symbols for the numbers 0, 1, 2, ... , b-1. The basic symbols are called the digits of the system. For example the decimal numeral system has a base b = 10 and symbols {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}</p>
+  <p style="text-align: left;">It can be proved that, any nonegative integer N can be written uniquely in the form:</p>
+  <p style="text-align: center;">N = a<sub>n</sub>b<sup>n</sup> + a<sub>n-1</sub>b<sup>n-1</sup>&nbsp;+ ⋯ +a<sub>1</sub>b<sup>1</sup>+ a<sub>0</sub>b<sup>0</sup></p>
+  <p>where&nbsp;0 &le; ai &le; b-1 for each&nbsp;i &isin; {0,1, ... ,n}. N is normally represented with respect to base b in the following form:</p>
+  <p style="text-align: center;">N = (a<sub>n</sub>a<sub>n-1</sub>⋯ a<sub>1</sub>a<sub>0</sub>)<sub>b</sub></p>
+  <hr>
+  <h1 id="common" style="text-align: left;">Some Positional Numeric Systems</h1>
+  <p>The following table shows some common positional systems:</p>
+  <image src="images/commonNumberSystems.png" alt="CMAV Abacus Icon" style="display: block; margin-left: auto; margin-right: auto;" class="gl-1"></image>
+  <p>Representation of (16)<sub>10</sub> in other numeric systems:</p>
+  <p></p>
+  <p>(16)<sub>10</sub> = (10000)<sub>2</sub> = (121)<sub>3</sub> = (31)<sub>5</sub> = (20)<sub>8</sub> = (10)<sub>16</sub></p>
+  <hr>
+          <!--- Decimal System -->
+  <h1 id="decimal" style="text-align: left;">Decimal Systems Origin</h1>
+  <p>Imagine we want to keep records of a flock of sheep. One way to count them is to group them into hundreds, tens and then units.This way of counting seems to be very natural, since we can make a one to one correspondence between our hands fingers and the object to be counted. Suppose we have a flock of sheep as seen in figure 1. First we can divide them into two groups of tens and the remaining into a separate group as seen in figure 2</p>
+  <fig>
+  <image src="images/26Sheeps.png" alt="CMAV Abacus Icon" style="display: block; margin-left: auto; margin-right: auto;" class="gl-2">
+  <figcaption>Fig.1 - Flock of 26 sheeps.</figcaption>
+  </fig>
+
+        <!--- Grouping Sheeps -->
+  <h2 style="text-align: left;">Grouping in Powers of 10</h2>
+
+        <!-- Order/Box/Counter/Value container -->
+  <div class="flex-container">
+
+      <div class="V-container">
+        <div class="orden" id="orden2">Order 2</div>
+        <div class="basket" id="V"></div>
+        <div class="counter" id="counterV">Hundreds</div>
+        <div class="value" id="centenas"> <span>10<sup>2</sup> = 100</span></div>
+        <div class="numeral" style="background-color: violet;"> <span>0</span></div>
+      </div>
+    
+    
+      <div class="B-container">
+        <div class="orden" id="orden1">Order 1</div>
+        <div class="basket" id="B">
+          <img src="images/20Sheeps.png" alt="Twenty Sheeps" style="display: block; margin-left: auto; margin-right: auto;" width="75%"> 
+        </div>
+        <div class="counter" id="counterB">Tens</div>
+        <div class="value" id="decenas"> <span>10<sup>1</sup> = 10</span></div>
+        <div class="numeral" style="background-color: blueviolet;"> <span>2</span></div>
+      </div>
+
+    
+      <div class="G-container">
+        <div class="orden" id="orden0">Order 0</div>
+        <div class="basket" id="G">
+          <image src="images/6Sheeps.png" alt="Six sheeps" style="display: block; margin-left: auto; margin-right: auto;" width="75%">
+        </div>
+        <div class="counter" id="counterG">Units</div>
+        <div class="value" id="unos"> <span>10<sup>0</sup> = 1</span></div>
+        <div class="numeral" style="background-color:green;"> <span>6</span></div>
+      </div>
+  </div>
+  </br>
+  <p>The alphabet of decimal numbers is composed of the following nine digits {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}. Any quantity can be expressed in polynomial form:</p>
+
+  <p style="text-align: center;">Q<sub>10</sub> = a<sub>n</sub>b<sup>n</sup> + a<sub>n-1</sub>b<sup>n-1</sup>+ ⋯ +a<sub>1</sub>b<sup>1</sup>+ a<sub>0</sub>b<sup>0</sup></p>
+
+  <p style="text-align: center;"><span style="font-size: 24px; font-family: arial, helvetica, sans-serif;">Q<sub>10</sub>=(a<sub>n</sub>a<sub>n-1</sub>...a<sub>1</sub>a<sub>0</sub>)<sub>10</sub> </p>
+
+  </br>
+        <!-- Quiz1 -->
+  <div>
+    <h2>What is the largest decimal number that can be represented with 3 digits? </h2>
+
+    <div class="quiz-options">
+      <form>
+      <input type="radio" name="quizAnswer1" id="r11">1000 <br>
+      <input type="radio" name="quizAnswer1" id="r12">100 <br>
+      <input type="radio" name="quizAnswer1" id="r13">500 <br>
+      <input type="radio" name="quizAnswer1" id="r14">999 <br>
+      </form>
+      <div class="resHide res-alert-success">Correct</div>
+      <div class="resHide res-alert-error">Incorrect</div>
+    </div>
+
+    <button id="veriRespuesta1" onclick="verificarRespuesta1()">Check the answer</button>
+    <button id="resetRespuesta1" onclick="resetQuiz1()" type="button">Reset selection</button>
+  </div>
+  </br>
+  <hr>  
+        <!--- BINARY SYSTEM -->
+  <h1 id="binary" style="text-align: left;">Binary Systems Origin</h1>
+  <p>Imagine we want to keep records of a flock of sheep. Another way to count them is to group them into sixteens, eights, twos, and then units. Suppose we have a flock of sheep as seen in figure 1. First we can divide them into one group of sixteens, then one group of eights and the remaining into a separate group as seen in figure 2</p>
+  <fig>
+  <image src="images/26Sheeps.png" alt="CMAV Abacus Icon" style="display: block; margin-left: auto; margin-right: auto;" class="gl-2">
+  <figcaption>Fig.2 - Flock of 26 sheeps.</figcaption>
+  </fig>
+
+        <!--- Grouping Sheeps -->
+  <h2 style="text-align: left;">Grouping into Powers of 2</h2>
+
+  <div class="flex-container"><!-- Order/Basket/Counter/Value containers -->
+
+  <div class="O-container">
+    <div class="orden" id="orden4">Order 4</div>
+    <div class="basket" id="O" >
+      <image src="images/16Sheeps.png" alt="Sixteen Sheeps" style="display: block; margin-left: auto; margin-right: auto;" width="75%">
+    </div>
+    <div class="counter" id="counterO">Sixteens</div>
+    <div class="value" id="centenas"> <span>2<sup>4</sup> = 16</span></div>
+    <div class="numeral" style="background-color: orange;"> <span>1</span></div>
+  </div>  
+
+  <div class="R-container">
+    <div class="orden" id="orden3">Order 3</div>
+    <div class="basket" id="R">
+      <image src="images/8Sheeps.png" alt="Eight Sheeps" style="display: block; margin-left: auto; margin-right: auto;" width="75%">
+    </div>
+    <div class="counter" id="counterR">Eights</div>
+    <div class="value" id="centenas"> <span>2<sup>3</sup> = 8</span></div>
+    <div class="numeral" style="background-color: red;"> <span>1</span></div>
+  </div>
+
+  <div class="V-container">
+    <div class="orden" id="orden2">Order 2</div>
+    <div class="basket" id="V" ></div>
+    <div class="counter" id="counterV">Fours</div>
+    <div class="value" id="centenas"> <span>2<sup>2</sup> = 4</span></div>
+    <div class="numeral" style="background-color: violet;"> <span>0</span></div>
+  </div>
+    
+  <div class="B-container">
+    <div class="orden" id="orden1">Order 1</div>
+    <div class="basket" id="B">
+      <image src="images/2Sheeps.png" alt="Two Sheeps" style="display: block; margin-left: auto; margin-right: auto;" width="60%">
+    </div>
+      <div class="counter" id="counterB">Twos</div>
+      <div class="value" id="decenas"> <span>2<sup>1</sup> = 2</span></div>
+      <div class="numeral" style="background-color: blue;"> <span>1</span></div>
+  </div>
+
+   <div class="G-container">
+    <div class="orden" id="orden0">Order 0</div>
+    <div class="basket" id="G"></div>
+    <div class="counter" id="counterG">Units</div>
+    <div class="value" id="unos"> <span>2<sup>0</sup> = 1</span></div>
+    <div class="numeral" style="background-color: green;"> <span>0</span></div>
+  </div>
+  </div>
+
+  </br>
+
+  <p>The alphabet of binary numbers is composed of the following two digits {0, 1}. Any quantity can be expressed in polynomial form:
+  </p>
+
+  <p style="text-align: center;">C<sub>2</sub> = a<sub>k</sub> • 2<sup>k</sup> + a<sub>k-1</sub>• 2<sup>k-1</sup> + ••• + a<sub>1</sub>• 2+ a<sub>0</sub>
+  </p>
+
+  <p style="text-align: center;">C<sub>2</sub>=(a<sub>n</sub>a<sub>n-1</sub>...a<sub>1</sub>a<sub>0</sub>)<sub>2</sub>
+  </p>
+
+  <p>Note that if we divide C by 2, we obtain a remainder of a<sub>0</sub>, since all terms are divisible by 2, except a<sub>0</sub>. If the division is continued until it is no longer possible, the coefficients (numbers) will be obtained, a<sub>1</sub>,..., a<sub>k-1</sub>, and a<sub>k</sub>. This statement gives rise to the algorithm to convert any number in any base b<sub>1</sub> to another base b<sub>2</sub>.
+  </p>
+
+  <p>The algorithm to find the binary representation of the number 26 by successive divisions is presented below. Note that the divisions stop when the quotient is zero.
+  </p>
+
+ <div>
+  <figure>
+    <img src="images/binaryAlgoritm.svg" alt="Binary Algorithm" style="display: block; margin-left: auto; margin-right: auto;" class="gl-2">
+    <figcaption>Fig.2 - Conversion of 26 to binary by successive divisions.</figcaption>
+ </div>
+  </br>
+  <p>26<sub>10</sub> = (11010)<sub>2</sub></p>
+
+  <p>The binary representation of 26 is obtained by reading the remainders from bottom to top, which gives us (11010)<sub>2</sub>. The decimal representation of (11010)<sub>2</sub> is obtained by evaluating the polynomial:</p>
+
+  <p>11010<sub>2</sub> = 1∙2<sup>4</sup> +1∙2<sup>3</sup> + 0∙2<sup>2</sup> +1∙2<sup>1</sup> + 0∙2<sup>0</sup>
+  =</p>
+
+  <p>11010<sub>2</sub> = 1∙16+1∙8 + 0∙4  +1∙2  + 0∙1 =</p>
+
+  <p>11010<sub>2</sub> = 16  + 8   + 0   + 2   + 0   =</p>
+
+  <p>26<sub>10</sub></p>
+
+        <!-- Quiz2 -->
+  <div>
+    <h2>What is the decimal representation of the binary number (111)<sub>2</sub>? </h2>
+
+    <div class="quiz-options">
+      <form>
+      <input type="radio" name="quizAnswer2" id="r21"> (111)<sub>10</sub> <br>
+      <input type="radio" name="quizAnswer2" id="r22"> (7)<sub>10</sub> <br>
+      <input type="radio" name="quizAnswer2" id="r23"> (3)<sub>10</sub> <br>
+      <input type="radio" name="quizAnswer2" id="r24"> (15)<sub>10</sub> <br>
+      </form>
+      <div class="resHide res-alert-success">Correct</div>
+      <div class="resHide res-alert-error">Incorrect</div>
+    </div>
+
+    <button id="veriRespuesta2" onclick="verificarRespuesta2()">Check the answer</button>
+    <button id="resetRespuesta2" onclick="resetQuiz2()" type="button">Reset selection</button>
+  </div>
+
+  </br>
+  <hr>
+        <!--- HEXADECIMAL SYSTEM -->
+  <h1 id="hexadecimal"style="text-align: left;">Hexadecimal Systems Origin</h1>
+  <p>Imagine we want to keep records of a flock of sheep. Another way to count them is to group them into two hundred and fifty six, sixteens, and then units. Suppose we have a flock of sheep as seen in figure 1. First we can divide them into one group of sixteens, then one group of ten units as seen in figure 3</p>
+  <fig>
+  <image src="images/26Sheeps.png" alt="26 Sheeeps" style="display: block; margin-left: auto; margin-right: auto;" class="gl-2">
+  <figcaption>Fig.3 - Flock of 26 sheeps.</figcaption>
+  </fig>
+
+         <!--- Grouping Sheeps -->
+  <h2 style="text-align: left;">Grouping into Powers of 16</h2>
+
+        <!-- Order/Basket/Counter/Value containers -->
+  <div class="flex-container">
+  
+  <div class="V-container">
+    <div class="orden" id="orden2">Order 2</div>
+    <div class="basket" id="V" ></div>
+    <div class="counter" id="counterV">Two hundred and fifty six</div>
+    <div class="value" id="centenas"> <span>16<sup>2</sup> = 256</span></div>
+    <div class="numeral" style="background-color: violet;"> <span>0</span></div>
+  </div>
+    
+  <div class="B-container">
+    <div class="orden" id="orden1">Order 1</div>
+    <div class="basket" id="B">
+      <image src="images/16Sheeps.png" alt="Sixteen Sheeps" style="display: block; margin-left: auto; margin-right: auto;" width="75%">
+    </div>
+      <div class="counter" id="counterB">Sixteens</div>
+      <div class="value" id="decenas"> <span>16<sup>1</sup> = 16</span></div>
+      <div class="numeral" style="background-color: blue;"> <span>1</span></div>
+  </div>
+
+   <div class="G-container">
+    <div class="orden" id="orden0">Order 0</div>
+    <div class="basket" id="G">
+      <image src="images/10Sheeps.png" alt="Ten Sheeps" style="display: block; margin-left: auto; margin-right: auto;" width="75%"></image>
+    </div>
+    <div class="counter" id="counterG">Units</div>
+    <div class="value" id="unos"> <span>16<sup>0</sup> = 1</span></div>
+    <div class="numeral" style="background-color: green;"> <span>A</span></div>
+  </div>
+  </div>
+
+  </br>
+
+  <p>The alphabet of hexadecimal numbers is composed of the following sixteen digits {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F}. Any quantity can be expressed in polynomial form:
+  </p>
+
+  <p style="text-align: center;">C<sub>16</sub> = a<sub>k</sub> • 16<sup>k</sup> + a<sub>k-1</sub>• 16<sup>k-1</sup> + ••• + a<sub>1</sub>• 16+ a<sub>0</sub>
+  </p>
+
+  <p style="text-align: center;">C<sub>16</sub>=(a<sub>n</sub>a<sub>n-1</sub>...a<sub>1</sub>a<sub>0</sub>)<sub>16</sub>
+  </p>
+
+  <p>Note that if we divide C by 16, we obtain a remainder of a<sub>0</sub>, since all terms are divisible by 16, except a<sub>0</sub>. If the division is continued until it is no longer possible, the coefficients (numbers) will be obtained, a<sub>1</sub>,..., a<sub>k-1</sub>, and a<sub>k</sub>. This statement gives rise to the algorithm to convert any number in any base b<sub>1</sub> to another base b<sub>2</sub>.
+  </p>
+
+  <p>The algorithm to find the hexadecimal representation of the number 26 by successive divisions is presented below. Note that the divisions stop when the quotient is zero.
+  </p>
+
+ <div>
+  <figure>
+    <img src="images/hexAlgoritm.svg" alt="Hexadecimal Algorithm" style="display: block; margin-left: auto; margin-right: auto;" class="gl-2">
+    <figcaption>Fig.4 - Conversion of 26 to hexadecimal by successive divisions.</figcaption>
+ </div>
+  </br>
+  <p>26<sub>10</sub> = (1A)<sub>16</sub></p>
+  </b>
+  <p>The hexadecimal representation of 26 is obtained by reading the remainders from bottom to top, which gives us (1A)<sub>16</sub>. The decimal representation of (1A)<sub>16</sub> is obtained by evaluating the polynomial:</p>
+
+  <p>1A<sub>16</sub> = 1∙16<sup>1</sup> + 10∙16<sup>0</sup>
+  =</p>
+
+  <p>1A<sub>16</sub> = 1∙16+10∙1 =</p>
+
+  <p>1A<sub>16</sub> = 16  + 10   =</p>
+
+  <p>26<sub>10</sub></p>
+
+        <!-- Quiz3 -->
+  <div>
+    <h2>What is the largest hexadecimal number that can be represented with 3 digits? </h2>
+
+    <div class="quiz-options">
+      <form>
+      <input type="radio" name="quizAnswer3" id="r31">FFF <br>
+      <input type="radio" name="quizAnswer3" id="r32">EEE <br>
+      <input type="radio" name="quizAnswer3" id="r33">500 <br>
+      <input type="radio" name="quizAnswer3" id="r34">100 <br>
+      </form>
+      <div class="resHide res-alert-success">Correct</div>
+      <div class="resHide res-alert-error">Incorrect</div>
+    </div>
+    <button id="veriRespuesta3" onclick="verificarRespuesta3()">Check the answer</button>
+    <button id="resetRespuesta3" onclick="resetQuiz3()" type="button">Reset selection</button>
+  </div>
+
+  <!--- References -->
+  <div class="references">
+    <h2 id="references">References</h2>
+    <p><span style="font-size: 18px; font-family: arial, helvetica, sans-serif; color: green"><strong>BIBLIOGRAPHY</strong></span></p>
+    <ul>
+      <li>Flegg, Graham (1983). <strong><em>Numbers: Their History and Meaning. Dover Books on Mathematics.</em></strong> Mineola, NY: Courier Dover Publications.</li>
+      <li>Fomin, S.V. (1987). <strong><em>Number Systems. Series of “Popular Lectures in Mathematics”. (Vol 40)</em></strong>, Moscow, Nauka, 48 p (in Russian).</li>
+    </ul>
+    <p><span style="font-size: 18px; font-family: arial, helvetica, sans-serif; color: green;"><strong>WEBGRAPHY</strong></span></p>
+    <ul>
+      <li>The Abacus: <a href="https://www.ee.torontomu.ca/~elf/abacus/index.html" target="_blank">https://www.ee.torontomu.ca/~elf/abacus/index.html</a></li>
+      <li>Abaci by David Bagley:<a href="https://www.sillycycle.com/html5/Abacus.html" target="_blank">https://www.sillycycle.com/html5/Abacus.html</a></li>
+    </ul>
+  </div>
+
+  <script>
+  function setQuizFeedback(buttonId, isCorrect) {
+    const quiz = document.getElementById(buttonId).parentElement;
+    quiz.querySelector(".res-alert-success").style.display = isCorrect ? "block" : "none";
+    quiz.querySelector(".res-alert-error").style.display = isCorrect ? "none" : "block";
+  }
+
+  function clearQuizFeedback(buttonId) {
+    const quiz = document.getElementById(buttonId).parentElement;
+    quiz.querySelector(".res-alert-success").style.display = "none";
+    quiz.querySelector(".res-alert-error").style.display = "none";
+  }
+
+    //-----Verficacion del Quiz1
+  function verificarRespuesta1() {
+    const r11 = document.getElementById("r11").checked;
+    const r12 = document.getElementById("r12").checked;
+    const r13 = document.getElementById("r13").checked;
+    const r14 = document.getElementById("r14").checked;
+
+    setQuizFeedback("veriRespuesta1", !r11 && !r12 && !r13 && r14);
+  }
+  function resetQuiz1() {
+    document.querySelectorAll('input[name="quizAnswer1"]').forEach(function (radio) {
+      radio.checked = false;
+    });
+    clearQuizFeedback("veriRespuesta1");
+  }
+
+  //-----Verficacion del Quiz2
+  function verificarRespuesta2() {
+    const r21 = document.getElementById("r21").checked;
+    const r22 = document.getElementById("r22").checked;
+    const r23 = document.getElementById("r23").checked;
+    const r24 = document.getElementById("r24").checked;
+
+    setQuizFeedback("veriRespuesta2", !r21 && r22 && !r23 && !r24);
+  }
+   function resetQuiz2() {
+    document.querySelectorAll('input[name="quizAnswer2"]').forEach(function (radio) {
+      radio.checked = false;
+    });
+    clearQuizFeedback("veriRespuesta2");
+  }
+
+  //-----Verficacion del Quiz3
+  function verificarRespuesta3() {
+    const r31 = document.getElementById("r31").checked;
+    const r32 = document.getElementById("r32").checked;
+    const r33 = document.getElementById("r33").checked;
+    const r34 = document.getElementById("r34").checked;
+
+    setQuizFeedback("veriRespuesta3", r31 && !r32 && !r33 && !r34);
+  }
+   function resetQuiz3() {
+    document.querySelectorAll('input[name="quizAnswer3"]').forEach(function (radio) {
+      radio.checked = false;
+    });
+    clearQuizFeedback("veriRespuesta3");
+  }
+
+
+  </script>
+
+
+</body>
+</html>
