@@ -3,7 +3,7 @@
 The project explores different ways humankind has used to count object, to quatify sets.  
 
 ## Table of Content
-0. [Introduction](https://github.com/carroyav02/Numeric-Positional-Systems/index.html)
+0. [Introduction](https://github.com/carroyav02/Numeric-Positional-Systems)
 1. [The CMAV Decimal Digital Abacus.]()
 2. Addition of Whole Decimal Numbers with the CMAV.
 3. Subtraction of Whole Decimal Numbers with the CMAV.
