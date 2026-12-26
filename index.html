@@ -34,7 +34,7 @@
     font-size: 24px;
   }
   #cover {
-    height: 500px;
+    min-height: 500px;
     width: 100%;
     background-color: powderblue;
     text-align: center;
@@ -59,40 +59,36 @@
     margin-bottom: 20px;
   }
 
-  /* Responsive layout */
-  @media (max-width: 800px) {
-    .flex-container {
-    flex-direction: column;
-    align-items: center;
-    }
-    h1 {
-    font-size: 24px !important;
-    }
-        
-    h2 {
-    font-size: 18px !important;
-    }
+  /* Images never exceed their container */
+  img {
+    max-width: 100%;
+    height: auto;
   }
 
-  #orden0, #orden1, #orden2, #orden3, #orden4, #unos, #decenas, #centenas, #miles {
-        border: 2px solid #ccc;
-        width: 240px;
-        height: 50px;
-        align-items: center;
-        justify-content: center;
-        display: flex;
-        bottom: 10px;
-        font-size: 24px;
-      }
-      
-  @media (max-width: 800px) {
-    #orden0, #orden1, #orden2, #orden3, #orden4,  #unos, #decenas, #centenas, #miles {
-          width: 180px;
-          height: 40px;
-          font-size: 18px;
-    }
+  .basket img {
+    max-height: 100%;
+    object-fit: contain;
   }
-      
+
+  /* Place-value columns share the row and shrink with the screen */
+  .flex-container > div {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 250px;
+  }
+
+  .orden, .counter, .value {
+    box-sizing: border-box;
+    width: 100%;
+    height: 54px;
+    border: 2px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 24px;
+  }
+
   #orden0 {color:green}
   #orden1 {color:blue}
   #orden2 {color:violet}
@@ -112,10 +108,10 @@
     }
 
   .basket {
-   width: 200px;
-   height: 200px;
-   border: 2px solid #ccc;
-   padding: 20px;
+   box-sizing: border-box;
+   width: 100%;
+   height: 190px;
+   padding: 15px;
    text-align: center;
    display: flex;
    justify-content: center;
@@ -137,53 +133,38 @@
     gap: 20px;
     }
 
-    #counterO, #counterR, #counterV, #counterB, #counterG  {
-      border: 2px solid #ccc;
-      width: 240px;
-      height: 50px;
-      align-items: center;
-      justify-content: center;
-      display: flex;
-      bottom: 10px;
-      font-size: 24px;
-      }
-      
-  @media (max-width: 800px) {
-    #counterO, #counterR, #counterV, #counterB, #counterG {
-      width: 180px;
-      height: 80px;
-      font-size: 42px;
-    }
-  }    
-    .basket {
-      width: 210px;
-      height: 150px;
-      padding: 15px;
-    }
-     
+  .basket, .counter {
+    border: 5px solid #ccc;
+  }
+
+  .counter {
+    height: 70px;
+    font-size: 22px;
+  }
+
     #O, #counterO {
-        border: 5px solid orange;
+        border-color: orange;
         color:orange
         }
 
     #R, #counterR {
-        border: 5px solid Red;
+        border-color: Red;
         color:Red
         }
 
       #V, #counterV {
-        border: 5px solid violet;
+        border-color: violet;
         color:violet;
         text-align: center;
         }
 
       #B, #counterB {
-        border: 5px solid #351ee3;
+        border-color: #351ee3;
         color:blue
         }
 
       #G, #counterG {
-        border: 5px solid #0b9322;
+        border-color: #0b9322;
         color:green
         }
 
@@ -252,10 +233,55 @@
         border-color: #f5c6cb;
       }
       
-     #r11, #r12, #r13, #r14, #r21, #r22, #r23, #r24, #r31, #r32, #r33, #34 {
+      .quiz-options input[type="radio"] {
         transform: scale(1.5);
         margin-right: 10px;
-      }    
+      }
+
+      .references li {
+        overflow-wrap: anywhere; /* Long URLs wrap instead of overflowing */
+      }
+
+  /* Medium screens (tablets) */
+  @media (max-width: 1024px) {
+    p { font-size: 20px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; }
+    #cover { min-height: 0; padding: 20px; box-sizing: border-box; }
+    .gl-2 { width: 45%; }
+    .flex-container { column-gap: 12px; }
+    .orden, .counter, .value { font-size: 18px; }
+    .basket { height: 150px; padding: 10px; }
+  }
+
+  /* Small screens (phones) */
+  @media (max-width: 600px) {
+    body { padding: 16px; }
+    p { font-size: 18px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 10px; }
+    figure { margin: 16px 0; }
+    .gl-2 { width: 80%; }
+    .flex-container { column-gap: 4px; }
+    .O-container, .R-container, .V-container, .B-container, .G-container { row-gap: 8px; }
+    .orden, .counter, .value { height: 40px; font-size: 12px; }
+    .counter { height: 56px; }
+    .basket { height: 90px; padding: 4px; }
+    .basket img { width: 100%; }
+    .basket, .counter { border-width: 3px; }
+    .numeral { font-size: 28px; }
+    .quiz-options { flex-wrap: wrap; }
+    .quiz-options form { font-size: 18px; line-height: 2; }
+    button { display: block; width: 100%; min-height: 44px; font-size: 18px; }
+    button + button { margin-top: 10px; }
+  }
+
+  /* Very narrow phones */
+  @media (max-width: 360px) {
+    .orden, .counter, .value { font-size: 10.5px; }
+  }
 </style>
 
 </head>
@@ -264,7 +290,7 @@
     <!--- Cover -->    
   <div id="cover" style="text-align: center;background-color:powderblue;">
     <h1 style="text-align: center;">COUNTING PROCESS</h1>
-    <image src="/images/CMAV-Dec-Dig-Abacus.png" alt="CMAV Decimal Digital Abacus Icon" style="display: block; margin-left: auto; margin-right: auto;" class="gl-2">
+    <image src="images/CMAV-Dec-Dig-Abacus.png" alt="CMAV Decimal Digital Abacus Icon" style="display: block; margin-left: auto; margin-right: auto;" class="gl-2">
     <h1 style="text-align: center;">POSITIONAL NUMBER SYSTEMS</h1>
     <p><a href="http://www.itisallmath.com" target="_blank">www.itisallmath.com</a></p>
   </div>
@@ -345,7 +371,7 @@
 
   <p style="text-align: center;">Q<sub>10</sub> = a<sub>n</sub>b<sup>n</sup> + a<sub>n-1</sub>b<sup>n-1</sup>+ ⋯ +a<sub>1</sub>b<sup>1</sup>+ a<sub>0</sub>b<sup>0</sup></p>
 
-  <p style="text-align: center;"><span style="font-size: 24px; font-family: arial, helvetica, sans-serif;">Q<sub>10</sub>=(a<sub>n</sub>a<sub>n-1</sub>...a<sub>1</sub>a<sub>0</sub>)<sub>10</sub> </p>
+  <p style="text-align: center;"><span>Q<sub>10</sub>=(a<sub>n</sub>a<sub>n-1</sub>...a<sub>1</sub>a<sub>0</sub>)<sub>10</sub> </p>
 
   </br>
         <!-- Quiz1 -->
